@@ -2,7 +2,7 @@
 
 ## Project overview
 
-`ytWatchBot` is a long-running Node.js 24/TypeScript Telegram bot. It watches YouTube channels,
+`ytWatchBot` is a long-running Node.js/TypeScript Telegram bot. It watches YouTube channels,
 stores subscriptions and pending notifications in MariaDB, receives YouTube WebSub pushes, and
 sends new-video notifications through Telegram.
 
@@ -57,7 +57,8 @@ More specific instructions live in `src/AGENTS.md`, `src/shared/AGENTS.md`,
 - Keep directory `index.ts` files declarative: `src/chat/index.ts` must only expose exports and must
   not contain application logic.
 
-- Use Node.js 24 (`.nvmrc`).
+- Use the latest Node.js LTS release for the container runtime. Keep the major version in
+  `.nvmrc` and `package.json` aligned with the Dockerfile.
 - Install exact dependencies with `npm ci`.
 - Use `example.env` as the list of supported environment variables. Never commit real tokens,
   chat IDs, callback secrets, or database credentials.
